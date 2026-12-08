@@ -1,0 +1,6 @@
+{
+  "name": "Nightmare Cinema",
+  "description": "Cozy late-90s SNES horror drive-in movie club with a multi-year Friday weekly-billing calendar and synchronized Discord chat replay theater.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

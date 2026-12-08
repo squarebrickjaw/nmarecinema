@@ -1,0 +1,299 @@
+{
+  "entities": {
+    "ScreeningNight": {
+      "title": "ScreeningNight",
+      "description": "A single Nightmare Cinema movie night event (Friday double bill, holiday special, or marathon) with metadata and optional evening bookmarks.",
+      "type": "object",
+      "properties": {
+        "dateISO": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "minLength": 10,
+          "maxLength": 10,
+          "description": "ISO calendar date (YYYY-MM-DD) of the screening night."
+        },
+        "year": {
+          "type": "integer",
+          "description": "Four-digit calendar year (e.g., 2020-2030)."
+        },
+        "month": {
+          "type": "integer",
+          "description": "Calendar month number (1-12)."
+        },
+        "nightTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140,
+          "description": "Display title for the screening evening."
+        },
+        "nightType": {
+          "type": "string",
+          "enum": [
+            "Jeff",
+            "Matt",
+            "Evan",
+            "KT",
+            "Ron",
+            "Guest Spot",
+            "April Fools",
+            "Blank",
+            "friday_double",
+            "holiday_special",
+            "marathon",
+            "special"
+          ],
+          "description": "Host assignment for the screening evening (Jeff, Matt, Evan, KT, Ron, Guest Spot, April Fools, or Blank)."
+        },
+        "films": {
+          "type": "array",
+          "description": "Up to 6 featured films shown during the evening."
+        },
+        "filmTitlesSearch": {
+          "type": "string",
+          "maxLength": 600,
+          "description": "Lowercased searchable film title and keyword string."
+        },
+        "bookmarks": {
+          "type": "array",
+          "description": "Optional quick-jump timestamps inside the single evening chatlog."
+        },
+        "totalMessages": {
+          "type": "integer",
+          "description": "Total chat messages stored across chunks."
+        },
+        "durationMs": {
+          "type": "integer",
+          "description": "Total elapsed chatlog duration in milliseconds."
+        },
+        "chunkCount": {
+          "type": "integer",
+          "description": "Number of chatlog chunk documents in the chunks subcollection."
+        },
+        "activityBins": {
+          "type": "array",
+          "description": "60-bucket message density array for timeline heatmap rendering."
+        },
+        "hasChatLog": {
+          "type": "boolean",
+          "description": "Whether this night has an attached replayable chatlog."
+        },
+        "driveFileId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]*$",
+          "description": "Optional Google Drive file ID of the Discrub HTML .zip archive backing this night."
+        },
+        "hostUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the host who published the night."
+        },
+        "hostName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Display name of the host."
+        },
+        "isPublished": {
+          "type": "boolean",
+          "description": "Whether the night is publicly visible on the Drive-In Calendar."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-update timestamp."
+        }
+      },
+      "required": [
+        "dateISO",
+        "year",
+        "month",
+        "nightTitle",
+        "nightType",
+        "films",
+        "filmTitlesSearch",
+        "bookmarks",
+        "totalMessages",
+        "durationMs",
+        "chunkCount",
+        "activityBins",
+        "hasChatLog",
+        "hostUid",
+        "hostName",
+        "isPublished",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatChunk": {
+      "title": "ChatChunk",
+      "description": "Chunked slice of up to 250 normalized Discord messages for a ScreeningNight.",
+      "type": "object",
+      "properties": {
+        "nightId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "hostUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "isPublished": {
+          "type": "boolean"
+        },
+        "chunkIndex": {
+          "type": "integer"
+        },
+        "startMs": {
+          "type": "integer"
+        },
+        "endMs": {
+          "type": "integer"
+        },
+        "messages": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "nightId",
+        "hostUid",
+        "isPublished",
+        "chunkIndex",
+        "startMs",
+        "endMs",
+        "messages",
+        "createdAt"
+      ]
+    },
+    "ScheduleItem": {
+      "title": "ScheduleItem",
+      "description": "Upcoming Friday night or special Nightmare Cinema marquee schedule item.",
+      "type": "object",
+      "properties": {
+        "scheduledDateISO": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "minLength": 10,
+          "maxLength": 10
+        },
+        "timeLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "nightType": {
+          "type": "string",
+          "enum": [
+            "Jeff",
+            "Matt",
+            "Evan",
+            "KT",
+            "Ron",
+            "Guest Spot",
+            "April Fools",
+            "Blank",
+            "friday_double",
+            "holiday_special",
+            "marathon",
+            "special"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "films": {
+          "type": "array"
+        },
+        "discordChannelNote": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "hostUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "isPublished": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "scheduledDateISO",
+        "timeLabel",
+        "nightType",
+        "title",
+        "films",
+        "discordChannelNote",
+        "hostUid",
+        "isPublished",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Designated club admin/host record.",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["admin", "host"]
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["role", "displayName", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/nights/{nightId}": {
+      "schema": { "$ref": "#/entities/ScreeningNight" },
+      "description": "Lightweight screening night metadata indexed across multiple years."
+    },
+    "/nights/{nightId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/ChatChunk" },
+      "description": "Ordered 250-message chatlog chunks loaded lazily for replay."
+    },
+    "/schedule/{scheduleId}": {
+      "schema": { "$ref": "#/entities/ScheduleItem" },
+      "description": "Upcoming Nightmare Cinema screening marquee items."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Club host/admin registry."
+    }
+  }
+}

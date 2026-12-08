@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Silkscreen", monospace;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-canvas: #111018;
+  --bg-panel: #1c1a29;
+  --bg-elevated: #262338;
+  --border-light: #4b456e;
+  --border-dark: #09080e;
+  --accent-marquee: #f59e0b;
+  --accent-horror: #e11d48;
+  --text-cream: #f3efe6;
+  --text-muted: #a39ec2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-cream);
+  font-family: var(--font-mono);
+  overflow-x: hidden;
+}
+
+/* Crisp 16-bit SNES RPG Dialog Box Bevel */
+@layer components {
+  .snes-window {
+    background-color: var(--bg-panel);
+    border: 2px solid var(--border-light);
+    box-shadow:
+      inset 2px 2px 0 rgba(255, 255, 255, 0.08),
+      inset -2px -2px 0 var(--border-dark),
+      0 6px 0 rgba(8, 7, 12, 0.85);
+  }
+
+  .snes-inset {
+    background-color: #141220;
+    border: 2px solid #2e2a45;
+    box-shadow:
+      inset 2px 2px 0 rgba(7, 6, 12, 0.9),
+      inset -1px -1px 0 rgba(120, 112, 168, 0.16);
+  }
+
+  .snes-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 2px solid var(--border-light);
+    background-color: var(--bg-elevated);
+    color: var(--text-cream);
+    box-shadow:
+      inset 2px 2px 0 rgba(255, 255, 255, 0.1),
+      inset -2px -2px 0 rgba(9, 8, 14, 0.85);
+    transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms ease, border-color 140ms ease;
+    cursor: pointer;
+  }
+
+  .snes-btn:hover:not(:disabled) {
+    background-color: #312d47;
+    border-color: #6b6399;
+  }
+
+  .snes-btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  .snes-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .snes-btn-primary {
+    border-color: #fbbf24;
+    background-color: #d97706;
+    color: #111018;
+    font-weight: 700;
+    box-shadow:
+      inset 2px 2px 0 rgba(255, 245, 200, 0.35),
+      inset -2px -2px 0 rgba(120, 53, 15, 0.85);
+  }
+
+  .snes-btn-primary:hover:not(:disabled) {
+    background-color: #f59e0b;
+    border-color: #fde68a;
+  }
+
+  .snes-btn-horror {
+    border-color: #fb7185;
+    background-color: #be123c;
+    color: #fff1f2;
+    font-weight: 700;
+    box-shadow:
+      inset 2px 2px 0 rgba(255, 200, 210, 0.25),
+      inset -2px -2px 0 rgba(76, 5, 25, 0.9);
+  }
+
+  .snes-btn-horror:hover:not(:disabled) {
+    background-color: #e11d48;
+    border-color: #fda4af;
+  }
+}
+
+/* Optional subtle CRT scanline overlay */
+.crt-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+.pixelated-img {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accessible focus outlines */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[role="slider"]:focus-visible {
+  outline: 2px solid var(--accent-marquee);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
